@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "me.ai-know/memory",
+  "description": "知己 AI 类脑记忆 — 11 阶段混合搜索 + 7 层 36 维用户画像 + 工作空间组装，让任意 AI 客户端记得并懂你的用户。Chinese-first brain-inspired long-term memory.",
+  "version": "0.4.0",
+  "repository": {
+    "url": "https://github.com/xfhxxffhh224/zhiji-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://ai-know.me/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ai-know.me/mcp"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "zhiji-mcp",
+  "version": "0.4.0",
+  "description": "知己 AI 类脑记忆 MCP Server（薄桥）— Chinese-first brain-inspired long-term memory as an MCP server. Let any MCP client remember and understand your user.",
+  "type": "module",
+  "bin": {
+    "zhiji-mcp": "./zhiji-mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node zhiji-mcp-server.mjs",
+    "http": "node zhiji-mcp-http.mjs",
+    "mcp": "node zhiji-mcp-server.mjs",
+    "mcp:http": "node zhiji-mcp-http.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.23.8"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "memory",
+    "ai",
+    "llm",
+    "agent",
+    "brain-inspired",
+    "chinese"
+  ],
+  "license": "MIT",
+  "homepage": "https://ai-know.me/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xfhxxffhh224/zhiji-mcp.git"
+  }
+}

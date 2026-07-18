@@ -138,7 +138,6 @@ The MCP layer stores nothing; it translates MCP tool calls into REST calls to th
 ## Docs
 
 - [`MCP-USAGE.md`](MCP-USAGE.md) — full guide (install, all clients, per-tool reference, troubleshooting, FAQ)
-- [`demo-guide.md`](demo-guide.md) — demo video recording guide
 - Online: <https://ai-know.me/mcp>
 
 ## License

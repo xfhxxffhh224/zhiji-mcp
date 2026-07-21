@@ -22,21 +22,43 @@ Mem0 / Zep / LangMem expose `add / search / delete` over a vector store. 知己 
 
 All **Chinese-optimized** (trigram tokenizer + `bge-large-zh`); English is supported too. Memory is stored in the Zhiji backend you connect to — self-host it, or use the hosted `ai-know.me` service; either way it's your Zhiji instance, not a generic memory-SaaS middleman.
 
-## The 9 tools
+## Tools, resources & prompts
 
-| Tool | What it does |
-|------|--------------|
-| `zhiji_workspace_assemble` | **Flagship** — one-shot "everything needed to understand this user" for a query |
-| `zhiji_memory_search` | 11-stage hybrid recall (FTS + semantic + time) |
-| `zhiji_memory_ingest` | Write a conversation to long-term memory (fields must be `author`/`text`) |
-| `zhiji_ingest_file` | Multimodal ingest — audio / image / PDF / Word / Excel / video → memory |
-| `zhiji_profile_get` | 7-layer / 36-dim user profile summary |
-| `zhiji_facts_get` | Distilled atomic facts with confidence & conflict status |
-| `zhiji_prospective_due` | Due/upcoming intentions (todos, promises, plans) |
-| `zhiji_feedback` | Thumbs up/down → self-evolution reward + per-memory Q-value |
-| `zhiji_status` | Health & memory scale (call first to verify connectivity) |
+**9 tools**, grouped by role. Every user-scoped tool takes `userEmail` (or falls back to `MB_USER_EMAIL`); only the notable extra params are listed.
+
+### Read — understand the user
+| Tool | What it does | Notable params |
+|------|--------------|----------------|
+| `zhiji_workspace_assemble` | **Flagship.** One call returns everything needed to understand this user for a query — relevant memories + profile + confirmed facts + behavioral inferences (plus counterfactual & cross-domain hints). Drop straight into any LLM's context. | `query`; `maxResults` ≤20 (def 6). Slow "what-if" queries can take 10–15s. |
+| `zhiji_memory_search` | Lighter, recall-only: the 11-stage hybrid pipeline (trigram FTS + semantic + time-decay), returns scored snippets with sources. | `query`; `maxResults` ≤50 (def 8) |
+| `zhiji_profile_get` | 7-layer / 36-dim user profile as an inject-ready natural-language summary. | — |
+| `zhiji_facts_get` | Structured atomic facts (subject attribution, confidence, conflict status) — for exact names/dates/counts, not narrative. | — |
+| `zhiji_prospective_due` | Due/upcoming intentions (todos, promises, plans) within a time window — for proactively nudging the user. | `hours` ≤720 (def 24) |
+
+### Write — feed memory
+| Tool | What it does | Notable params |
+|------|--------------|----------------|
+| `zhiji_memory_ingest` | Write a conversation turn to long-term memory; async embedding + profile/fact extraction + importance scoring follow. **Text only.** | `conversationId`; `messages[{ author: "user"\|"bot", text }]` |
+| `zhiji_ingest_file` | Multimodal ingest — audio / image / PDF / Word / Excel / video → Whisper transcribe / Tesseract OCR / doc parse → memory. Audio & video also get acoustic-emotion analysis. | one of `path` \| `url` \| `base64`; `filename`; `isUserVoice` |
+
+### Ops — improve & diagnose
+| Tool | What it does | Notable params |
+|------|--------------|----------------|
+| `zhiji_feedback` | Thumbs up/down on the last recall/answer → feeds the self-evolution reward and reinforces (or penalizes) the Q-value of recently retrieved memories. The "gets better the more you use it" loop. | `rating: "up"\|"down"`; `weak?` → ±0.5 |
+| `zhiji_status` | Health & memory scale (files / chunks / FTS availability). Call first to verify connectivity. | — |
+
+**2 resources** — `zhiji://schema/dimensions` (authoritative 7-layer / 36-dim profile schema) · `zhiji://server/status` (live service status).
+**1 prompt** — `personal-context`: weaves profile + memories + facts into a ready-to-prepend system prompt for a given query.
 
 > Experimental capabilities (sleep consolidation / dream replay / emergence) are **not exposed** until their groundedness passes ablation.
+
+### Typical flow
+```
+zhiji_status              → verify connectivity
+zhiji_memory_ingest       → feed a conversation  (or zhiji_ingest_file for audio/docs)
+zhiji_workspace_assemble  → in a *new* session, recall + understand the user
+zhiji_feedback            → thumbs up/down, closing the self-evolution loop
+```
 
 ## Quick start
 

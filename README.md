@@ -16,7 +16,7 @@ This repo is a **thin bridge**: it translates MCP tool calls into REST calls to 
 Mem0 / Zep / LangMem expose `add / search / delete` over a vector store. 知己 exposes **brain-inspired primitives**:
 
 - **11-stage hybrid retrieval** — trigram full-text + `bge-large-zh` semantic + time-decay + access-reinforcement + dedup ranking.
-- **7-layer / 36-dimension evolving user profile** — values, decision logic, behavior style, self-cognition, interoceptive & dynamic state.
+- **7-layer / 37-dimension evolving user profile** — values, decision logic, behavior style, self-cognition, interoceptive & dynamic state.
 - **Workspace assembly** — *one* call returns profile + relevant memories + confirmed facts + behavioral inferences, budget-trimmed for the client context window.
 - **Prospective reminders**, **multimodal ingest** (audio / OCR / doc), and a **self-evolving reward loop** driven by user feedback.
 
@@ -31,7 +31,7 @@ All **Chinese-optimized** (trigram tokenizer + `bge-large-zh`); English is suppo
 |------|--------------|----------------|
 | `zhiji_workspace_assemble` | **Flagship.** One call returns everything needed to understand this user for a query — relevant memories + profile + confirmed facts + behavioral inferences (plus counterfactual & cross-domain hints). Drop straight into any LLM's context. | `query`; `maxResults` ≤20 (def 6). Slow "what-if" queries can take 10–15s. |
 | `zhiji_memory_search` | Lighter, recall-only: the 11-stage hybrid pipeline (trigram FTS + semantic + time-decay), returns scored snippets with sources. | `query`; `maxResults` ≤50 (def 8) |
-| `zhiji_profile_get` | 7-layer / 36-dim user profile as an inject-ready natural-language summary. | — |
+| `zhiji_profile_get` | 7-layer / 37-dim user profile as an inject-ready natural-language summary. | — |
 | `zhiji_facts_get` | Structured atomic facts (subject attribution, confidence, conflict status) — for exact names/dates/counts, not narrative. | — |
 | `zhiji_prospective_due` | Due/upcoming intentions (todos, promises, plans) within a time window — for proactively nudging the user. | `hours` ≤720 (def 24) |
 
@@ -47,7 +47,7 @@ All **Chinese-optimized** (trigram tokenizer + `bge-large-zh`); English is suppo
 | `zhiji_feedback` | Thumbs up/down on the last recall/answer → feeds the self-evolution reward and reinforces (or penalizes) the Q-value of recently retrieved memories. The "gets better the more you use it" loop. | `rating: "up"\|"down"`; `weak?` → ±0.5 |
 | `zhiji_status` | Health & memory scale (files / chunks / FTS availability). Call first to verify connectivity. | — |
 
-**2 resources** — `zhiji://schema/dimensions` (authoritative 7-layer / 36-dim profile schema) · `zhiji://server/status` (live service status).
+**2 resources** — `zhiji://schema/dimensions` (authoritative 7-layer / 37-dim profile schema) · `zhiji://server/status` (live service status).
 **1 prompt** — `personal-context`: weaves profile + memories + facts into a ready-to-prepend system prompt for a given query.
 
 > Experimental capabilities (sleep consolidation / dream replay / emergence) are **not exposed** until their groundedness passes ablation.

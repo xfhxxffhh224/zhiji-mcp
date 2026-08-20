@@ -2,7 +2,7 @@
 
 > 版本:v0.4.0(9 工具 + HTTP transport + TLS 同源端点 + 对外发布加固)| 更新:2026-07-10
 > 适用:任何支持 MCP(Model Context Protocol)的客户端 —— Claude Desktop / Claude Code / Cursor / Cline / Cherry Studio / LobeChat / 通义灵码 / Trae 等
-> 定位:把知己 AI 的**类脑长期记忆**(11 阶段混合搜索 + 7 层 36 维用户画像 + 工作空间组装)以标准 MCP 工具形式提供给你的 AI 客户端,让任何 LLM"记得并懂得"你的用户。
+> 定位:把知己 AI 的**类脑长期记忆**(11 阶段混合搜索 + 7 层 37 维用户画像 + 工作空间组装)以标准 MCP 工具形式提供给你的 AI 客户端,让任何 LLM"记得并懂得"你的用户。
 > 本版只暴露**经过消融测试验证的稳定能力**;睡眠巩固/涌现等实验性能力暂不开放(见文末路线图)。
 >
 > **累计能力(v0.4.0)**:**9 工具 / 2 资源 / 1 提示**(定义在 `zhiji-mcp-core.mjs`,stdio 与 HTTP 两入口复用)。
@@ -39,7 +39,7 @@
 | "把这段录音/这份 PDF 记住" | `zhiji_ingest_file` | 音视频/图片/文档经抽取管线(转写/OCR/解析)进记忆 |
 | "我上次说的那家餐厅叫什么?" | `zhiji_memory_search` | 11 阶段混合搜索(全文+语义+时间衰减)召回 |
 | "根据你对我的了解,帮我规划周末" | `zhiji_workspace_assemble` | 一次取回画像+相关记忆+事实+行为推论 |
-| "你觉得我是个什么样的人?" | `zhiji_profile_get` | 7 层 36 维画像摘要(价值观/行为方式/自我认知…) |
+| "你觉得我是个什么样的人?" | `zhiji_profile_get` | 7 层 37 维画像摘要(价值观/行为方式/自我认知…) |
 | (核对姓名/日期/数量) | `zhiji_facts_get` | 结构化事实清单(含置信度与冲突状态) |
 | "我最近有什么该做的事?" | `zhiji_prospective_due` | 前瞻到期提醒(待办/承诺/计划,来自前瞻监控) |
 | "刚才那条记错了/很准" | `zhiji_feedback` | 显式反馈进自演化奖励,强化/惩罚对应记忆 |
@@ -274,7 +274,7 @@ const agent = new Agent({ name: "assistant", mcpServers: [zhiji] });
 | 字段 | 内容 |
 |------|------|
 | `memoryContext` | 相关记忆片段(带来源会话与日期,通常占返回主体) |
-| `profile` | 用户画像摘要(7 层 36 维中的相关部分) |
+| `profile` | 用户画像摘要(7 层 37 维中的相关部分) |
 | `factContext` | 已确认的结构化事实 |
 | `inferenceHints` | 行为模式推论 |
 | `counterfactualHint` | 假设推演(仅当查询含"假如/如果…"等反事实意图时出现) |
@@ -401,7 +401,7 @@ const agent = new Agent({ name: "assistant", mcpServers: [zhiji] });
 
 | URI | 内容 |
 |-----|------|
-| `zhiji://schema/dimensions` | 7 层 36 维画像 schema(维度 id/名称/层归属),供客户端理解画像结构 |
+| `zhiji://schema/dimensions` | 7 层 37 维画像 schema(维度 id/名称/层归属),供客户端理解画像结构 |
 | `zhiji://server/status` | 服务实时状态(同 `zhiji_status`) |
 
 ### 提示模板(Prompts)
